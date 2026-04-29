@@ -1,0 +1,20 @@
+{
+  "name": "pet-care-rn",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "multi:install": "npm install --prefix taro-app --cache .npm-cache --legacy-peer-deps",
+    "multi:typecheck": "npm run typecheck --prefix taro-app",
+    "multi:build:rn": "cd taro-app && ..\\node_modules\\node-win-x64\\bin\\node.exe node_modules\\@tarojs\\cli\\bin\\taro build --type rn",
+    "build:rn": "npm run multi:build:rn",
+    "rn:start": "cd taro-app && ..\\node_modules\\node-win-x64\\bin\\node.exe node_modules\\react-native\\cli.js start",
+    "rn:reset-cache": "cd taro-app && ..\\node_modules\\node-win-x64\\bin\\node.exe node_modules\\react-native\\cli.js start --reset-cache",
+    "rn:android": "cd taro-app && ..\\node_modules\\node-win-x64\\bin\\node.exe node_modules\\react-native\\cli.js run-android",
+    "rn:android:gradle": "cd taro-app\\android && gradlew.bat installDebug"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "node": "^22.22.2",
+    "node-win-x64": "^22.22.2"
+  }
+}
