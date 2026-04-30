@@ -25,7 +25,7 @@ react {
 
     /* Bundling */
     //   A list containing the node command and its flags. Default is just 'node'.
-    nodeExecutableAndArgs = [file("../../../node_modules/node-win-x64/bin/node.exe").absolutePath]
+    // nodeExecutableAndArgs = [file("../../../node_modules/node-win-x64/bin/node.exe").absolutePath]
     //
     //   The command to run when bundling. By default is 'bundle'
     // bundleCommand = "ram-bundle"

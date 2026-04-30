@@ -23,7 +23,7 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          npm install
+          npm install --omit=dev --ignore-scripts
           npm run multi:install
 
       - name: Setup Java JDK 17
@@ -60,7 +60,7 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          npm install
+          npm install --omit=dev --ignore-scripts
           npm run multi:install
 
       - name: Install CocoaPods
