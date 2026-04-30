@@ -97,6 +97,45 @@ taro-app/harmony/entry/src/main/resources/rawfile/
 
 然后在 DevEco Studio 中打开 `taro-app/harmony/` 工程，连接模拟器或真机即可直接运行鸿蒙应用。
 
+## 应用打包
+
+### 打包 Android 应用
+
+在仓库根目录执行以下命令，可以直接打出 Android Release 包：
+
+1. **生成 APK 包 (用于直接安装和内测)**:
+   ```powershell
+   npm run build:android:apk
+   ```
+   > 产物目录：`taro-app/android/app/build/outputs/apk/release/app-release.apk`
+
+2. **生成 AAB 包 (用于上传 Google Play)**:
+   ```powershell
+   npm run build:android:aab
+   ```
+   > 产物目录：`taro-app/android/app/build/outputs/bundle/release/app-release.aab`
+
+*(注意：在打包正式 Release 前，需要配置好 Android 签名文件 `keystore` 并在 `android/app/build.gradle` 中设置正确的 `signingConfigs`，否则可能使用的是默认的 debug 签名或者报错缺少密钥配置)*
+
+### 打包 iOS 应用
+
+1. 进入 `taro-app/ios/` 目录：
+   ```bash
+   cd taro-app/ios
+   ```
+2. 双击打开 `PetCareTaro.xcworkspace` (如果使用 CocoaPods) 或 `PetCareTaro.xcodeproj`。
+3. 在 Xcode 的顶部菜单栏中，将目标设备选择为 **Any iOS Device (arm64)**。
+4. 确保在 Xcode 的 "Signing & Capabilities" 中配置了正确的 Apple 开发者证书和 Provisioning Profile。
+5. 点击 Xcode 顶部菜单 `Product` -> `Archive`，即可生成应用归档包，然后可以通过 Organizer 导出 `.ipa` 安装包或直接上传至 TestFlight/App Store。
+
+### 打包鸿蒙应用
+
+1. 执行 `npm run build:harmony` 生成鸿蒙所需的离线包。
+2. 使用 DevEco Studio 打开 `taro-app/harmony/` 工程。
+3. 配置好项目层级（Project）和应用层级（Module）的签名配置 (Signing Configs)。
+4. 在 DevEco Studio 菜单栏选择 `Build` -> `Build Hap(s)/APP(s)` -> `Build APP(s)` 或者 `Build Hap(s)`。
+5. 等待构建完成，生成的 `.app` 或 `.hap` 包可在工程底部的 `Build` 栏找到对应的文件路径。
+
 ## 当前技术选择
 
 - App 技术：React Native

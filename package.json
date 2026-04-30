@@ -17,7 +17,9 @@
     "ios:pods": "cd taro-app/ios && pod install",
     "rn:ios": "cd taro-app && node node_modules/react-native/cli.js run-ios --scheme PetCareTaro",
     "rn:android": "cd taro-app && node node_modules/react-native/cli.js run-android",
-    "rn:android:gradle": "cd taro-app\\android && gradlew.bat installDebug"
+    "rn:android:gradle": "cd taro-app\\android && gradlew.bat installDebug",
+    "build:android:apk": "cd taro-app\\android && gradlew.bat assembleRelease",
+    "build:android:aab": "cd taro-app\\android && gradlew.bat bundleRelease"
   },
   "dependencies": {},
   "devDependencies": {
