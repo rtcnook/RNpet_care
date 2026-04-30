@@ -5,6 +5,9 @@
   "scripts": {
     "dev:rn": "taro build --type rn --watch",
     "build:rn": "taro build --type rn",
+    "dev:harmony": "taro build --type harmony-hybrid --watch",
+    "build:harmony": "taro build --type harmony-hybrid && node scripts/sync-harmony.mjs",
+    "sync:harmony": "node scripts/sync-harmony.mjs",
     "typecheck": "tsc --noEmit",
     "postinstall": "node scripts/patch-stylelint-taro-rn.cjs"
   },

@@ -1,0 +1,206 @@
+.page {
+  min-height: 100vh;
+  padding-top: NaNrem;
+  padding-right: NaNrem;
+  padding-bottom: NaNrem;
+  padding-left: NaNrem;
+  background-color: #fff8ef;
+}
+
+.hero {
+  padding-top: NaNrem;
+  padding-bottom: NaNrem;
+}
+
+.brandRow {
+  display: flex;
+  align-items: center;
+  margin-bottom: NaNrem;
+}
+
+.logo {
+  width: NaNrem;
+  height: NaNrem;
+  border-top-left-radius: NaNrem;
+  border-top-right-radius: NaNrem;
+  border-bottom-right-radius: NaNrem;
+  border-bottom-left-radius: NaNrem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: NaNrem;
+  font-weight: 700;
+  background-color: #ff8f5b;
+}
+
+.brand {
+  margin-left: NaNrem;
+  font-size: NaNrem;
+  font-weight: 700;
+  color: #2b2622;
+}
+
+.heroTitle {
+  display: block;
+  font-size: NaNrem;
+  line-height: NaNrem;
+  font-weight: 700;
+  color: #2b2622;
+}
+
+.heroText {
+  display: block;
+  margin-top: NaNrem;
+  font-size: NaNrem;
+  line-height: NaNrem;
+  color: #6b625a;
+}
+
+.heroImage {
+  width: 100%;
+  height: NaNrem;
+  margin-top: NaNrem;
+  border-top-left-radius: NaNrem;
+  border-top-right-radius: NaNrem;
+  border-bottom-right-radius: NaNrem;
+  border-bottom-left-radius: NaNrem;
+}
+
+.primaryButton {
+  height: NaNrem;
+  line-height: NaNrem;
+  margin-top: NaNrem;
+  margin-right: 0;
+  margin-bottom: 0;
+  margin-left: 0;
+  border-top-left-radius: NaNrem;
+  border-top-right-radius: NaNrem;
+  border-bottom-right-radius: NaNrem;
+  border-bottom-left-radius: NaNrem;
+  color: #ffffff;
+  font-weight: 700;
+  background-color: #ef6f39;
+}
+
+.section {
+  margin-top: NaNrem;
+}
+
+.sectionTitle {
+  display: block;
+  margin-bottom: NaNrem;
+  font-size: NaNrem;
+  font-weight: 700;
+  color: #2b2622;
+}
+
+.serviceGrid {
+  display: flex;
+  flex-direction: column;
+}
+
+.card,
+.packageCard,
+.story {
+  border-top-left-radius: NaNrem;
+  border-top-right-radius: NaNrem;
+  border-bottom-right-radius: NaNrem;
+  border-bottom-left-radius: NaNrem;
+  padding-top: NaNrem;
+  padding-right: NaNrem;
+  padding-bottom: NaNrem;
+  padding-left: NaNrem;
+  background-color: #ffffff;
+}
+
+.card {
+  margin-bottom: NaNrem;
+}
+
+.cardTitle {
+  display: block;
+  font-size: NaNrem;
+  font-weight: 700;
+  color: #2b2622;
+}
+
+.cardDesc {
+  display: block;
+  margin-top: NaNrem;
+  font-size: NaNrem;
+  line-height: NaNrem;
+  color: #6b625a;
+}
+
+.price,
+.packagePrice {
+  display: block;
+  margin-top: NaNrem;
+  font-size: NaNrem;
+  font-weight: 700;
+  color: #ef6f39;
+}
+
+.spaceSwiper {
+  height: NaNrem;
+}
+
+.spaceSlide {
+  position: relative;
+  height: NaNrem;
+  overflow: hidden;
+  border-top-left-radius: NaNrem;
+  border-top-right-radius: NaNrem;
+  border-bottom-right-radius: NaNrem;
+  border-bottom-left-radius: NaNrem;
+  background-color: #ffffff;
+}
+
+.spaceImage {
+  width: 100%;
+  height: NaNrem;
+}
+
+.spaceTitle {
+  position: absolute;
+  left: NaNrem;
+  bottom: NaNrem;
+  padding-top: NaNrem;
+  padding-right: NaNrem;
+  padding-bottom: NaNrem;
+  padding-left: NaNrem;
+  border-top-left-radius: NaNrem;
+  border-top-right-radius: NaNrem;
+  border-bottom-right-radius: NaNrem;
+  border-bottom-left-radius: NaNrem;
+  color: #ffffff;
+  font-size: NaNrem;
+  font-weight: 700;
+  background-color: #2b2622;
+}
+
+.packageCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: NaNrem;
+}
+
+.packagePrice {
+  min-width: NaNrem;
+  margin-top: 0;
+  margin-left: NaNrem;
+  text-align: right;
+}
+
+.storyImage {
+  width: 100%;
+  height: NaNrem;
+  margin-bottom: NaNrem;
+  border-top-left-radius: NaNrem;
+  border-top-right-radius: NaNrem;
+  border-bottom-right-radius: NaNrem;
+  border-bottom-left-radius: NaNrem;
+}
+

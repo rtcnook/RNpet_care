@@ -9,7 +9,7 @@ module.exports = async (merge) => {
       828: 1.81 / 2
     },
     sourceRoot: "src",
-    outputRoot: "dist",
+    outputRoot: process.env.TARO_ENV === "harmony-hybrid" ? "harmony/entry/src/main/resources/rawfile" : "dist",
     framework: "react",
     rn: {
       appName: "PetCareTaro"

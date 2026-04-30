@@ -1,37 +1,21 @@
 import { useEffect, useState } from "react";
 import { Button, Image, Text, View } from "@tarojs/components";
 import Taro from "@tarojs/taro";
-import { StyleSheet } from "react-native";
-import heroImage from "../../assets/images/ai-hero-main.png";
-import spaceOne from "../../assets/images/ai-store-space-1.png";
-import spaceTwo from "../../assets/images/ai-store-space-2.png";
-import spaceThree from "../../assets/images/ai-store-space-3.png";
-import spaceFour from "../../assets/images/ai-store-space-4.png";
-import storyImage from "../../assets/images/ai-store-story.png";
-
-const services = [
-  { title: "基础洗护", desc: "温和清洁、吹干梳理、耳部清洁和指甲修剪。", price: "¥88 起" },
-  { title: "精致美容", desc: "根据体型和毛量做修剪造型，保留可爱轮廓。", price: "¥168 起" },
-  { title: "皮毛护理", desc: "针对干燥、打结和换毛期做深层护理。", price: "¥128 起" }
-];
-
-const spaces = [
-  { src: spaceOne, title: "独立洗护区" },
-  { src: spaceTwo, title: "低噪烘干整理区" },
-  { src: spaceThree, title: "接待等待区" },
-  { src: spaceFour, title: "精细护理区" }
-];
-
-const packages = [
-  { name: "轻柔净洗", price: "¥88", items: ["基础清洁", "吹干梳理", "耳爪护理"] },
-  { name: "蓬松护理", price: "¥168", items: ["精洗护理", "护毛修复", "局部修剪"] },
-  { name: "造型套餐", price: "¥268", items: ["全身修剪", "造型设计", "护理复查"] }
-];
+import { Platform, ScrollView, StatusBar, StyleSheet } from "react-native";
+import { homeImages, packages, services, spaces, storePhone } from "../../data/home";
 
 const styles: Record<string, any> = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: "#fff8ef"
+  },
+  scroll: {
+    flex: 1,
+    backgroundColor: "#fff8ef"
+  },
   page: {
-    minHeight: "100%",
-    paddingTop: 20,
+    flexGrow: 1,
+    paddingTop: 12,
     paddingRight: 16,
     paddingBottom: 34,
     paddingLeft: 16,
@@ -233,79 +217,81 @@ export default function Index() {
   }, []);
 
   const callStore = () => {
-    Taro.makePhoneCall({ phoneNumber: "13800000000" }).catch(() => undefined);
+    Taro.makePhoneCall({ phoneNumber: storePhone }).catch(() => undefined);
   };
 
   const currentSpace = spaces[spaceIndex];
 
   return (
-    <View style={styles.page}>
-      <View style={styles.hero}>
-        <View style={styles.brandRow}>
-          <View style={styles.logo}>
-            <Text style={styles.logoText}>爪</Text>
+    <View style={styles.safeArea}>
+      <ScrollView style={styles.scroll} contentContainerStyle={styles.page} showsVerticalScrollIndicator={false}>
+        <View style={styles.hero}>
+          <View style={styles.brandRow}>
+            <View style={styles.logo}>
+              <Text style={styles.logoText}>爪</Text>
+            </View>
+            <Text style={styles.brand}>泡泡爪爪宠物洗护</Text>
           </View>
-          <Text style={styles.brand}>泡泡爪爪宠物洗护</Text>
+          <Text style={styles.heroTitle}>温柔一点，干净一点，也让等待的人放心一点。</Text>
+          <Text style={styles.heroText}>为猫狗提供洗护、美容修剪、皮毛护理和预约到店服务。</Text>
+          <Image style={styles.heroImage} mode="aspectFill" src={homeImages.hero} />
+          <Button style={styles.primaryButton} onClick={callStore}>
+            <Text style={styles.primaryButtonText}>立即预约</Text>
+          </Button>
         </View>
-        <Text style={styles.heroTitle}>温柔一点，干净一点，也让等待的人放心一点。</Text>
-        <Text style={styles.heroText}>为猫狗提供洗护、美容修剪、皮毛护理和预约到店服务。</Text>
-        <Image style={styles.heroImage} mode="aspectFill" src={heroImage} />
-        <Button style={styles.primaryButton} onClick={callStore}>
-          <Text style={styles.primaryButtonText}>立即预约</Text>
-        </Button>
-      </View>
 
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>服务项目</Text>
-        {services.map((item) => (
-          <View style={styles.card} key={item.title}>
-            <Text style={styles.cardTitle}>{item.title}</Text>
-            <Text style={styles.cardDesc}>{item.desc}</Text>
-            <Text style={styles.price}>{item.price}</Text>
-          </View>
-        ))}
-      </View>
-
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>门店环境</Text>
-        <View style={styles.spaceSlide}>
-          <Image style={styles.spaceImage} mode="aspectFill" src={currentSpace.src} />
-          <Text style={styles.spaceTitle}>{currentSpace.title}</Text>
-        </View>
-        <View style={styles.carouselControls}>
-          {spaces.map((item, index) => (
-            <View
-              key={item.title}
-              onClick={() => setSpaceIndex(index)}
-              style={index === spaceIndex ? { ...styles.carouselDot, ...styles.carouselDotActive } : styles.carouselDot}
-            >
-              <Text />
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>服务项目</Text>
+          {services.map((item) => (
+            <View style={styles.card} key={item.title}>
+              <Text style={styles.cardTitle}>{item.title}</Text>
+              <Text style={styles.cardDesc}>{item.desc}</Text>
+              <Text style={styles.price}>{item.price}</Text>
             </View>
           ))}
         </View>
-      </View>
 
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>洗护套餐</Text>
-        {packages.map((item) => (
-          <View style={styles.packageCard} key={item.name}>
-            <View style={styles.packageInfo}>
-              <Text style={styles.cardTitle}>{item.name}</Text>
-              <Text style={styles.cardDesc}>{item.items.join(" / ")}</Text>
-            </View>
-            <Text style={styles.packagePrice}>{item.price}</Text>
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>门店环境</Text>
+          <View style={styles.spaceSlide}>
+            <Image style={styles.spaceImage} mode="aspectFill" src={currentSpace.src} />
+            <Text style={styles.spaceTitle}>{currentSpace.title}</Text>
           </View>
-        ))}
-      </View>
+          <View style={styles.carouselControls}>
+            {spaces.map((item, index) => (
+              <View
+                key={item.title}
+                onClick={() => setSpaceIndex(index)}
+                style={index === spaceIndex ? { ...styles.carouselDot, ...styles.carouselDotActive } : styles.carouselDot}
+              >
+                <Text />
+              </View>
+            ))}
+          </View>
+        </View>
 
-      <View style={styles.storySection}>
-        <Image style={styles.storyImage} mode="aspectFill" src={storyImage} />
-        <Text style={styles.sectionTitle}>预约到店</Text>
-        <Text style={styles.cardDesc}>建议提前一天预约。到店后会先评估毛量、皮肤状态和宠物情绪，再确认护理方案。</Text>
-        <Button style={styles.primaryButton} onClick={callStore}>
-          <Text style={styles.primaryButtonText}>电话咨询</Text>
-        </Button>
-      </View>
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>洗护套餐</Text>
+          {packages.map((item) => (
+            <View style={styles.packageCard} key={item.name}>
+              <View style={styles.packageInfo}>
+                <Text style={styles.cardTitle}>{item.name}</Text>
+                <Text style={styles.cardDesc}>{item.items.join(" / ")}</Text>
+              </View>
+              <Text style={styles.packagePrice}>{item.price}</Text>
+            </View>
+          ))}
+        </View>
+
+        <View style={styles.storySection}>
+          <Image style={styles.storyImage} mode="aspectFill" src={homeImages.story} />
+          <Text style={styles.sectionTitle}>预约到店</Text>
+          <Text style={styles.cardDesc}>建议提前一天预约。到店后会先评估毛量、皮肤状态和宠物情绪，再确认护理方案。</Text>
+          <Button style={styles.primaryButton} onClick={callStore}>
+            <Text style={styles.primaryButtonText}>电话咨询</Text>
+          </Button>
+        </View>
+      </ScrollView>
     </View>
   );
 }

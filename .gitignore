@@ -11,6 +11,9 @@ taro-app/node_modules
 taro-app/android/.gradle
 taro-app/android/build
 taro-app/android/app/build
+taro-app/ios/.xcode.env.local
+taro-app/ios/Pods
+taro-app/ios/build
 h5-preview*.log
 h5-start.*
 node_modules
@@ -20,3 +23,6 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+*.local
+local.properties
+.idea/
